@@ -1,166 +1,282 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National University - Result Sheet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-body {
-    background-color: #f4f7f6;
-    color: #333;
-}
+        body {
+            background-color: #f4f7f9;
+            color: #333;
+        }
 
-/* Header Section */
-.header {
-    background-color: #005382;
-    color: white;
-    padding: 15px 0;
-    border-bottom: 4px solid #f9a825; /* Gold accent line */
-}
+        /* Header Section */
+        .header {
+            background-color: #005382;
+            color: white;
+            padding: 18px 0;
+            border-bottom: 4px solid #fdb813;
+        }
 
-.header-content {
-    max-width: 800px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    padding: 0 20px;
-}
+        .header-content {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+        }
 
-.logo {
-    width: 60px;
-    height: auto;
-    margin-right: 15px;
-}
+        .logo {
+            width: 55px;
+            height: auto;
+            margin-right: 15px;
+        }
 
-.title-container h1 {
-    font-size: 24px;
-    font-weight: 400;
-}
+        .title-container h1 {
+            font-size: 26px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
 
-.title-container p {
-    font-size: 13px;
-    opacity: 0.9;
-    border-left: 2px solid #fff;
-    padding-left: 10px;
-    margin-top: 5px;
-}
+        .title-container p {
+            font-size: 13px;
+            margin-top: 4px;
+            padding-left: 10px;
+            border-left: 1px solid rgba(255, 255, 255, 0.5);
+        }
 
-/* Main Container */
-.container {
-    max-width: 800px;
-    margin: 20px auto;
-    background: white;
-    padding-bottom: 50px;
-}
+        /* Main Content */
+        .main-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            padding-top: 30px;
+        }
 
-.result-card {
-    text-align: center;
-    padding: 20px;
-}
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
 
-.result-card h3 {
-    font-size: 16px;
-    margin-bottom: 5px;
-    color: #444;
-}
+        .result-header h2 {
+            font-size: 17px;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
 
-.result-card h4 {
-    font-size: 18px;
-    margin-bottom: 20px;
-}
+        .result-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
 
-/* Tables */
-table {
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto 25px;
-    border-collapse: collapse;
-    font-size: 13px;
-}
+        /* Tables */
+        table {
+            width: 90%;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
 
-th, td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: left;
-}
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+        }
 
-thead th {
-    background-color: #fcfcfc;
-    text-align: center;
-    font-weight: bold;
-}
+        thead th {
+            background-color: #f9f9f9;
+            font-weight: bold;
+            text-align: center;
+        }
 
-.sub-head th {
-    background-color: #fff;
-}
+        .info-table td:first-child {
+            width: 35%;
+            font-weight: bold;
+        }
 
-.info-table td:first-child { width: 40%; font-weight: bold; }
-.grade-table td { text-align: center; }
-.grade-table th { text-align: center; }
+        .grade-table th, .grade-table td {
+            text-align: center;
+        }
 
-.result-row { font-weight: bold; }
-.fail { color: red; }
+        .fail-text {
+            color: #d9534f;
+        }
 
-/* Signature Area */
-.signature {
-    text-align: right;
-    max-width: 600px;
-    margin: 20px auto;
-    font-size: 12px;
-    line-height: 1.5;
-}
+        /* Signature & Date */
+        .meta-info {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #555;
+        }
 
-.date {
-    text-align: left;
-    max-width: 600px;
-    margin: 0 auto;
-    font-size: 12px;
-}
+        .signature {
+            text-align: right;
+        }
 
-/* Form Section */
-.form-container {
-    max-width: 500px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
+        /* Search Form Section */
+        .search-section {
+            width: 90%;
+            max-width: 500px;
+            margin: 50px auto;
+        }
 
-select, input {
-    width: 100%;
-    padding: 10px;
-    margin: 5px 0 15px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    background: #fff;
-}
+        .form-group {
+            margin-bottom: 15px;
+        }
 
-label {
-    font-size: 13px;
-    font-weight: bold;
-    display: block;
-}
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 14px;
+        }
 
-.btn {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 4px;
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-    margin-bottom: 15px;
-}
+        label {
+            font-size: 13px;
+            font-weight: bold;
+        }
 
-.btn-search { background-color: #5cb85c; }
-.btn-archive { background-color: #5cb85c; }
-.btn:hover { opacity: 0.9; }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
 
-/* Footer */
-.footer {
-    text-align: center;
-    font-size: 12px;
-    padding: 40px 0;
-    color: #666;
-}
+        .btn-green {
+            background-color: #5cb85c;
+        }
 
-.footer a { color: #005382; text-decoration: none; }
-.footer span { color: #005382; font-weight: bold; }
+        .btn-green:hover {
+            background-color: #4cae4c;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            padding: 40px 0;
+            color: #777;
+            background-color: #f4f7f9;
+        }
+
+        .footer a {
+            color: #005382;
+            text-decoration: none;
+        }
+
+        .footer strong {
+            color: #005382;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-content">
+            <img src="https://upload.wikimedia.org/wikipedia/en/3/30/National_University_Bangladesh_logo.png" alt="NU Logo" class="logo">
+            <div class="title-container">
+                <h1>National University</h1>
+                <p>Recent Published Results</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="result-header">
+            <h2>Bachelor Degree (Honours) 3rd Year Examination 2024</h2>
+            <h3>Result Sheet</h3>
+        </div>
+
+        <table class="info-table">
+            <thead>
+                <tr><th colspan="2">Student Basic Info</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Name</td><td>FARAH TAHSIN SOHA</td></tr>
+                <tr><td>Roll</td><td>4231254</td></tr>
+                <tr><td>Registration</td><td>21227242298</td></tr>
+                <tr><td>Exam Year</td><td>2024</td></tr>
+                <tr style="font-weight: bold;"><td>Result</td><td>Promoted</td></tr>
+            </tbody>
+        </table>
+
+        <table class="grade-table">
+            <thead>
+                <tr><th colspan="2">Grade / Mark Details</th></tr>
+                <tr style="background: #fff;">
+                    <th>Course Code</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>232701</td><td class="fail-text">Fail</td></tr>
+                <tr><td>232703</td><td>B -</td></tr>
+                <tr><td>232705</td><td>B</td></tr>
+                <tr><td>232707</td><td class="fail-text">Fail</td></tr>
+                <tr><td>232709</td><td class="fail-text">Fail</td></tr>
+                <tr><td>232711</td><td class="fail-text">Fail</td></tr>
+                <tr><td>232713</td><td>D</td></tr>
+                <tr><td>232714</td><td>B</td></tr>
+            </tbody>
+        </table>
+
+        <div class="meta-info">
+            <div class="date">11/05/2026</div>
+            <div class="signature">
+                <p>sd/-</p>
+                <p>Controller of Examinations</p>
+                <p>National University</p>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <div class="form-group">
+                <select>
+                    <option>Bachelor Degree (Honours) 3rd Year</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Exam.Roll</label>
+                <input type="text" value="4231254">
+            </div>
+            <div class="form-group">
+                <label>Registration No.</label>
+                <input type="text" value="21227242298">
+            </div>
+            <div class="form-group">
+                <label>Exam. Year</label>
+                <input type="text" value="2024">
+            </div>
+            <button class="btn btn-green">Search Result</button>
+            <button class="btn btn-green">Results Archive</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© <a href="#">Results Archive</a></p>
+        <p>Department of ICT, <strong>National University</strong></p>
+    </div>
+
+</body>
+</html>
